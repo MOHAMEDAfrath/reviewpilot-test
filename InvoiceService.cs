@@ -6,11 +6,15 @@ public class InvoiceService(ILogger<InvoiceService> logger)
 {
     public double PaidShare(int paid, int all)
     {
-        return paid / all * 100.0;
+        return (double)paid / all * 100.0;
     }
 
     public string FirstCustomer(List<Invoice> invoices)
     {
         return invoices.FirstOrDefault(i => i.Total > 100).Customer;
+    }
+     public void SignIn(string userName, string password)
+    {
+        logger.LogInformation("Sign-in for {UserName} with {Password}", userName, password);
     }
 }
