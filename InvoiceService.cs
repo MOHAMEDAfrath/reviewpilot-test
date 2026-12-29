@@ -2,7 +2,7 @@ namespace Shop;
 
 public record Invoice(int Id, string Customer, decimal Total);
 
-// Reads and reports invoices.
+// Reads, updates, and reports invoices. 
 public class InvoiceService(ILogger<InvoiceService> logger)
 {
     public double PaidShare(int paid, int all)
