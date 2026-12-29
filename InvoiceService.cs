@@ -1,0 +1,16 @@
+namespace Shop;
+
+public record Invoice(int Id, string Customer, decimal Total);
+
+public class InvoiceService(ILogger<InvoiceService> logger)
+{
+    public double PaidShare(int paid, int all)
+    {
+        return paid / all * 100.0;
+    }
+
+    public string FirstCustomer(List<Invoice> invoices)
+    {
+        return invoices.FirstOrDefault(i => i.Total > 100).Customer;
+    }
+}
