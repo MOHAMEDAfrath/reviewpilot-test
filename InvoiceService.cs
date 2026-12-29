@@ -5,7 +5,7 @@ public record Invoice(int Id, string Customer, decimal Total);
 // Reads, updates, and reports invoices. 
 public class InvoiceService(ILogger<InvoiceService> logger)
 {
-    //Paid
+    //Paid share
     public double PaidShare(int paid, int all)
     {
         return (double)paid / all * 100.0;
