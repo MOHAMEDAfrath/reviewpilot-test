@@ -18,11 +18,11 @@ public class InvoiceService(ILogger<InvoiceService> logger)
     }
      public void SignIn(string userName, string password)
     {
-        logger.LogInformation("Sign-in for {UserName} with {Password}", userName, password);
+        logger.LogInformation("Sign-in for {UserName}", userName);
     }
      public string? ReadHeader(string path)
     {
-        var reader = new StreamReader(path);
+        using var reader = new StreamReader(path);
         return reader.ReadLine();
     }
 }
