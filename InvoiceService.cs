@@ -11,7 +11,7 @@ public class InvoiceService(ILogger<InvoiceService> logger)
         return (double)paid / all * 100.0;
     }
 
-    // First
+    // First customer
     public string FirstCustomer(List<Invoice> invoices)
     {
         return invoices.FirstOrDefault(i => i.Total > 100).Customer;
